@@ -1,0 +1,1233 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <style>
+                body {
+                  background-color: white; /* Ensure the iframe has a white background */
+                }
+
+                
+              </style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WikiNutrias - Eventos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #ec4899;
+            --discord: #5865F2;
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger: #ef4444;
+            --bg-dark: #0a1628;
+            --bg-card: #0f1e36;
+            --bg-hover: #1a2a44;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #1a3a5c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.08) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover { transform: scale(1.05); }
+
+        .logo-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        nav { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--bg-hover);
+            color: var(--primary);
+        }
+
+        .nav-discord {
+            background: var(--discord) !important;
+            color: white !important;
+            padding: 0.5rem 1.2rem !important;
+            border-radius: 25px !important;
+        }
+
+        .hero {
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 30% 50%, rgba(102, 126, 234, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid var(--primary);
+            border-radius: 25px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section { margin-bottom: 5rem; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(102, 126, 234, 0.15);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 0.8rem;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Events Grid */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .event-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.3);
+        }
+
+        .event-card-image {
+            width: 100%;
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .event-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .event-card:hover .event-card-image img {
+            transform: scale(1.08);
+        }
+
+        .event-card-image .event-icon-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+            pointer-events: none;
+        }
+
+        .event-card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .event-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .event-status.upcoming {
+            background: rgba(234, 179, 8, 0.9);
+            color: #000;
+        }
+
+        .event-status.active {
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        }
+
+        .event-status.ended {
+            background: rgba(100, 116, 139, 0.9);
+            color: white;
+        }
+
+        .event-card-content {
+            padding: 1.5rem;
+        }
+
+        .event-card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .event-card-date {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .event-card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .countdown-item {
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 0.5rem;
+            text-align: center;
+        }
+
+        .countdown-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-top: 0.3rem;
+            display: block;
+        }
+
+        .event-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .event-participants {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--primary);
+            animation: slideUp 0.4s;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px 24px 0 0;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .modal-header-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .modal-header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-date {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .modal-section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-section-content {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .modal-section-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .modal-section-content li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .modal-section-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .modal-countdown {
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-countdown-title {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .modal-countdown-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+        }
+
+        .modal-countdown-value {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .modal-countdown-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        .modal-rewards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .reward-card {
+            background: var(--bg-dark);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .reward-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .reward-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .reward-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .reward-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            background: var(--bg-card);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 2px solid var(--border);
+        }
+
+        footer p { color: var(--text-secondary); }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; }
+            nav { justify-content: center; }
+            .hero { padding: 3rem 1rem; }
+            .events-grid { grid-template-columns: 1fr; }
+            .modal-countdown-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-rewards { grid-template-columns: 1fr; }
+            .modal-title { font-size: 1.8rem; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="wiki.html" class="logo">
+                <div class="logo-icon">🌿</div>
+                <span>WikiNutrias</span>
+            </a>
+            <nav>
+                <a href="wiki.html">Inicio</a>
+                <a href="miembros.html">Miembros</a>
+                <a href="lideres.html">Líderes</a>
+                <a href="eventos.html" class="active">Eventos</a>
+                <a href="https://discord.gg/7nhbYcQDc" target="_blank" class="nav-discord">💬 Discord</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">🎉 Próximos Eventos</span>
+            <h1>Eventos WikiNutrias</h1>
+            <p>Participa en nuestros eventos especiales, gana recompensas exclusivas y compite con otros entrenadores</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="section">
+            <div class="section-header">
+                <span class="section-tag">📅 Calendario</span>
+                <h2 class="section-title">Eventos Activos y Próximos</h2>
+                <p class="section-subtitle">No te pierdas ninguna oportunidad de obtener recompensas exclusivas</p>
+            </div>
+
+            <div class="events-grid" id="eventsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 WikiNutrias - Todos los derechos reservados</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Únete a nuestro <a href="https://discord.gg/7nhbYcQDc" style="color: var(--primary);">Discord</a> para más información</p>
+    </footer>
+
+    <script>
+        // Datos de eventos con imágenes
+        const events = [
+            {
+                id: 1,
+                title: 'SIMÓN DICE NAVIDEÑO',
+                icon: '',
+                image: 'imagenes/Eventos/simon.png',
+                date: '2026-12-19T02:00:00',
+                status: 'upcoming',
+                type: 'Torneo',
+                description: 'La dinámica es sencilla, pero ¡no se confíen! Deberán seguir únicamente las instrucciones que comiencen con las palabras «Simón dice».',
+                fullDescription: 'Simón Dice Humаnο еѕ lа vеrѕіón clásica del juego аdарtаdа para gruрοѕ de personаѕ.⁠ Un jugador hace de "Simón" (el líder) y da órdenes al resto.︎ La regla de oro: solo debes obedecer si la orden empieza con "Simón dice..."⁫',
+                participants: 8,
+                maxParticipants: 94,
+                rewards: [
+                    { icon: '👑', name: 'Título de Campeón', desc: 'Rol exclusivo en Discord' },
+                        { icon: '💰', name: '50,000 PokéDólares', desc: 'Para el ganador' },
+                    { icon: '🎁', name: 'Pokémon Shiny', desc: 'Para los 3 primeros' },
+                    { icon: '🏅', name: 'Medalla Especial', desc: 'Para todos los participantes' }
+                ],
+                rules: [
+                    'Debеѕ repetіr lа secuеnсіа en еl mіѕmо оrdеn',
+                    'Tienes un tіеmpο límitе раrа reaccionar',
+                    'ОВЕDΕСΕR cuando Simón dісе',
+                    'Formato: Eliminación directa'
+                ],
+                schedule: [
+
+                ]
+            },
+            {
+                id: 2,
+                title: 'Caza de Shiny Masiva',
+                icon: '✨',
+                image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800',
+                date: '2026-12-20T15:00:00',
+                status: 'upcoming',
+                type: 'Caza',
+                description: 'Evento especial con rates de shiny aumentados. ¡Atrapa todos los que puedas!',
+                fullDescription: 'Durante 3 horas, todos los Pokémon en la Zona Safari tendrán una probabilidad de shiny aumentada a 1/512. ¡No te lo pierdas!',
+                participants: 89,
+                maxParticipants: 500,
+                rewards: [
+                    { icon: '✨', name: 'Shiny Rate x16', desc: '1/512 durante el evento' },
+                    { icon: '🎁', name: 'Caja Misteriosa', desc: 'Por cada 5 shinies atrapados' },
+                    { icon: '🏆', name: 'Top Cazador', desc: 'Al que atrape más shinies' }
+                ],
+                rules: [
+                    'Solo válido en la Zona Safari',
+                    'Debes tener Pase Safari activo',
+                    'Los shinies cuentan solo si son atrapados',
+                    'No se permite el uso de hacks o mods'
+                ],
+                schedule: [
+                    '15:00 - Inicio del evento',
+                    '15:00-18:00 - Caza de shinies',
+                    '18:00 - Cierre y conteo',
+                    '18:30 - Premiación'
+                ]
+            },
+            {
+                id: 3,
+                title: 'Raid Boss: Mewtwo Legendario',
+                icon: '🐉',
+                image: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800',
+                date: '2026-12-22T20:00:00',
+                status: 'upcoming',
+                type: 'Raid',
+                description: 'Únete a otros entrenadores para derrotar a Mewtwo y obtener recompensas exclusivas.',
+                fullDescription: 'Mewtwo ha aparecido en la Zona Safari con un nivel 150. Necesitamos al menos 20 entrenadores para derrotarlo. ¡Prepárate para la batalla más difícil!',
+                participants: 45,
+                maxParticipants: 100,
+                rewards: [
+                    { icon: '🐉', name: 'Mewtwo Shadow', desc: 'Para todos los participantes' },
+                    { icon: '💎', name: '100 Dcoins', desc: 'Recompensa base' },
+                    { icon: '🎖️', name: 'Medalla de Héroe', desc: 'Rol especial en Discord' },
+                    { icon: '🎁', name: 'Caja Legendaria', desc: 'Para los 10 primeros' }
+                ],
+                rules: [
+                    'Mínimo nivel 80 para participar',
+                    'Debes tener al menos 3 Pokémon de tipo Siniestro o Fantasma',
+                    'No se pueden usar objetos de curación durante la batalla',
+                    'El raid dura máximo 2 horas'
+                ],
+                schedule: [
+                    '20:00 - Reunión en el punto de encuentro',
+                    '20:15 - Briefing y estrategia',
+                    '20:30 - Inicio del Raid',
+                    '22:30 - Fin del Raid (si no se derrota, se pierde)',
+                    '22:45 - Reparto de recompensas'
+                ]
+            },
+            {
+                id: 4,
+                title: 'Concurso de Crianza',
+                icon: '🥚',
+                image: 'https://images.unsplash.com/photo-1551103782-8ab07afd45c1?w=800',
+                date: '2026-12-28T16:00:00',
+                status: 'upcoming',
+                type: 'Concurso',
+                description: 'Demuestra tus habilidades de crianza criando el Pokémon perfecto con los mejores IVs.',
+                fullDescription: 'Presenta tu Pokémon criado con los mejores IVs, naturaleza y movimientos. Un jurado evaluará cada entrada y premiará a los mejores.',
+                participants: 23,
+                maxParticipants: 50,
+                rewards: [
+                    { icon: '🥇', name: '1er Lugar: 30,000 PokéDólares', desc: 'Más Ditto 6IV' },
+                    { icon: '🥈', name: '2do Lugar: 20,000 PokéDólares', desc: 'Más 5 Cintas Recias' },
+                    { icon: '🥉', name: '3er Lugar: 10,000 PokéDólares', desc: 'Más 3 Cintas Recias' },
+                    { icon: '🎖️', name: 'Participación', desc: '1,000 PokéDólares cada uno' }
+                ],
+                rules: [
+                    'El Pokémon debe ser criado por ti (no comprado)',
+                    'Debe tener al menos 5 IVs a 31',
+                    'Naturaleza competitiva requerida',
+                    'Movimientos deben ser legales',
+                    'Se evaluará: IVs, naturaleza, movimientos y presentación'
+                ],
+                schedule: [
+                    '16:00 - Registro de participantes',
+                    '16:30 - Presentación de Pokémon',
+                    '17:30 - Evaluación del jurado',
+                    '18:00 - Anuncio de ganadores',
+                    '18:30 - Premiación'
+                ]
+            },
+            {
+                id: 5,
+                title: 'Speedrun de Liga',
+                icon: '⚡',
+                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800',
+                date: '2026-12-18T19:00:00',
+                status: 'active',
+                type: 'Competencia',
+                description: '¿Puedes derrotar a todos los líderes de gimnasio en menos de 30 minutos? ¡Demuéstralo!',
+                fullDescription: 'El desafío definitivo para los entrenadores más rápidos. Derrota a los 8 líderes de gimnasio de Kanto en el menor tiempo posible. ¡Solo los mejores lo lograrán!',
+                participants: 67,
+                maxParticipants: 100,
+                rewards: [
+                    { icon: '⚡', name: 'Récord de Velocidad', desc: 'Rol especial permanente' },
+                    { icon: '💰', name: '25,000 PokéDólares', desc: 'Para el más rápido' },
+                    { icon: '🎁', name: 'Caja de Objetos Raros', desc: 'Para los 5 primeros' },
+                    { icon: '🏅', name: 'Medalla de Velocidad', desc: 'Para todos los que completen' }
+                ],
+                rules: [
+                    'Debes empezar desde el Gimnasio 1',
+                    'No se permite el uso de atajos',
+                    'Cada líder debe ser derrotado completamente',
+                    'El tiempo se detiene entre gimnasios',
+                    'Se permite el uso de cualquier Pokémon'
+                ],
+                schedule: [
+                    '19:00 - Inicio simultáneo para todos',
+                    '19:00-21:00 - Ventana de participación',
+                    '21:00 - Cierre de registros',
+                    '21:30 - Anuncio de resultados'
+                ]
+            },
+            {
+                id: 6,
+                title: 'Festival de Intercambio',
+                icon: '🔄',
+                image: 'https://images.unsplash.com/photo-1560972550-aba3456b5564?w=800',
+                date: '2026-12-15T14:00:00',
+                status: 'ended',
+                type: 'Social',
+                description: 'Intercambia Pokémon con otros entrenadores y completa tu Pokédex.',
+                fullDescription: 'Un evento social donde todos pueden intercambiar Pokémon. Trae tus duplicados y busca los que te faltan. ¡Habrá zonas especiales para intercambios raros!',
+                participants: 234,
+                maxParticipants: 300,
+                rewards: [
+                    { icon: '🔄', name: 'Intercambios Ilimitados', desc: 'Durante el evento' },
+                    { icon: '🎁', name: 'Caja de Intercambio', desc: 'Por cada 10 intercambios' },
+                    { icon: '🏆', name: 'Mayor Intercambiador', desc: 'Al que más intercambios haga' }
+                ],
+                rules: [
+                    'Solo se pueden intercambiar Pokémon no legendarios',
+                    'Máximo 5 intercambios por hora',
+                    'No se permite el comercio con dinero real',
+                    'Los Pokémon deben ser legítimos'
+                ],
+                schedule: [
+                    '14:00 - Apertura de zonas de intercambio',
+                    '14:00-18:00 - Intercambios libres',
+                    '18:00 - Cierre del evento',
+                    '18:30 - Premiación al mayor intercambiador'
+                ]
+            }
+        ];
+
+        let countdownIntervals = {};
+
+        function init() {
+            renderEvents();
+        }
+
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            
+            if (events.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-events">
+                        <div class="no-events-icon">📅</div>
+                        <h3>No hay eventos programados</h3>
+                        <p>Vuelve pronto para ver los próximos eventos</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = events.map(event => {
+                const eventDate = new Date(event.date);
+                const now = new Date();
+                const isPast = eventDate < now;
+                
+                return `
+                    <div class="event-card" onclick="openEventModal(${event.id})">
+                        <div class="event-card-image">
+                            ${event.image ? `<img src="${event.image}" alt="${event.title}" onerror="this.style.display='none'">` : ''}
+                            <div class="event-icon-overlay">${event.icon}</div>
+                            <span class="event-status ${event.status}">
+                                ${event.status === 'active' ? '🔴 EN VIVO' : event.status === 'upcoming' ? '⏳ PRÓXIMO' : '✅ FINALIZADO'}
+                            </span>
+                        </div>
+                        <div class="event-card-content">
+                            <h3 class="event-card-title">${event.title}</h3>
+                            <div class="event-card-date">
+                                📅 ${formatDate(event.date)}
+                            </div>
+                            <p class="event-card-description">${event.description}</p>
+                            
+                            ${event.status !== 'ended' ? `
+                                <div class="countdown" id="countdown-${event.id}">
+                                    <div class="countdown-item">
+                                        <span class="countdown-value" id="days-${event.id}">00</span>
+                                        <span class="countdown-label">Días</span>
+                                    </div>
+                                    <div class="countdown-item">
+                                        <span class="countdown-value" id="hours-${event.id}">00</span>
+                                        <span class="countdown-label">Horas</span>
+                                    </div>
+                                    <div class="countdown-item">
+                                        <span class="countdown-value" id="minutes-${event.id}">00</span>
+                                        <span class="countdown-label">Min</span>
+                                    </div>
+                                    <div class="countdown-item">
+                                        <span class="countdown-value" id="seconds-${event.id}">00</span>
+                                        <span class="countdown-label">Seg</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+                            
+                            <div class="event-card-footer">
+                                <span class="event-type">${event.type}</span>
+                                <span class="event-participants">
+                                    👥 ${event.participants}/${event.maxParticipants}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Iniciar contadores
+            events.forEach(event => {
+                if (event.status !== 'ended') {
+                    startCountdown(event.id, event.date);
+                }
+            });
+        }
+
+        function startCountdown(eventId, targetDate) {
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const target = new Date(targetDate).getTime();
+                const distance = target - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownIntervals[eventId]);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const daysEl = document.getElementById(`days-${eventId}`);
+                const hoursEl = document.getElementById(`hours-${eventId}`);
+                const minutesEl = document.getElementById(`minutes-${eventId}`);
+                const secondsEl = document.getElementById(`seconds-${eventId}`);
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateCountdown();
+            countdownIntervals[eventId] = setInterval(updateCountdown, 1000);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return date.toLocaleDateString('es-ES', options);
+        }
+
+        function openEventModal(eventId) {
+            const event = events.find(e => e.id === eventId);
+            if (!event) return;
+
+            const modal = document.getElementById('eventModal');
+            const content = document.getElementById('modalContent');
+
+            const eventDate = new Date(event.date);
+            const now = new Date();
+            const isPast = eventDate < now;
+
+            content.innerHTML = `
+                <div class="modal-header">
+                    ${event.image ? `<img src="${event.image}" alt="${event.title}" class="modal-header-image" onerror="this.style.display='none'">` : ''}
+                    <div class="modal-header-overlay"></div>
+                    <button class="modal-close" onclick="closeModal()">×</button>
+                    <div class="modal-icon">${event.icon}</div>
+                    <h2 class="modal-title">${event.title}</h2>
+                    <div class="modal-date">📅 ${formatDate(event.date)}</div>
+                </div>
+
+                <div class="modal-body">
+                    ${!isPast ? `
+                        <div class="modal-countdown">
+                            <div class="modal-countdown-title">⏰ Tiempo restante para el evento</div>
+                            <div class="modal-countdown-grid">
+                                <div class="modal-countdown-item">
+                                    <span class="modal-countdown-value" id="modal-days-${event.id}">00</span>
+                                    <span class="modal-countdown-label">Días</span>
+                                </div>
+                                <div class="modal-countdown-item">
+                                    <span class="modal-countdown-value" id="modal-hours-${event.id}">00</span>
+                                    <span class="modal-countdown-label">Horas</span>
+                                </div>
+                                <div class="modal-countdown-item">
+                                    <span class="modal-countdown-value" id="modal-minutes-${event.id}">00</span>
+                                    <span class="modal-countdown-label">Minutos</span>
+                                </div>
+                                <div class="modal-countdown-item">
+                                    <span class="modal-countdown-value" id="modal-seconds-${event.id}">00</span>
+                                    <span class="modal-countdown-label">Segundos</span>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">📖 Descripción</h3>
+                        <div class="modal-section-content">
+                            <p>${event.fullDescription}</p>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">🎁 Recompensas</h3>
+                        <div class="modal-rewards">
+                            ${event.rewards.map(reward => `
+                                <div class="reward-card">
+                                    <div class="reward-icon">${reward.icon}</div>
+                                    <div class="reward-name">${reward.name}</div>
+                                    <div class="reward-desc">${reward.desc}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">📋 Reglas</h3>
+                        <div class="modal-section-content">
+                            <ul>
+                                ${event.rules.map(rule => `<li>${rule}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">⏰ Horario</h3>
+                        <div class="modal-section-content">
+                            <ul>
+                                ${event.schedule.map(time => `<li>${time}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">👥 Participantes</h3>
+                        <div class="modal-section-content">
+                            <p><strong>${event.participants}</strong> de <strong>${event.maxParticipants}</strong> participantes registrados</p>
+                            <div style="background: var(--bg-dark); border-radius: 8px; height: 20px; margin-top: 1rem; overflow: hidden;">
+                                <div style="background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; width: ${(event.participants / event.maxParticipants) * 100}%; transition: width 0.5s;"></div>
+                            </div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">${Math.round((event.participants / event.maxParticipants) * 100)}% completo</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+
+            // Iniciar contador del modal
+            if (!isPast) {
+                startModalCountdown(event.id, event.date);
+            }
+        }
+
+        function startModalCountdown(eventId, targetDate) {
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const target = new Date(targetDate).getTime();
+                const distance = target - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownIntervals[`modal-${eventId}`]);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const daysEl = document.getElementById(`modal-days-${eventId}`);
+                const hoursEl = document.getElementById(`modal-hours-${eventId}`);
+                const minutesEl = document.getElementById(`modal-minutes-${eventId}`);
+                const secondsEl = document.getElementById(`modal-seconds-${eventId}`);
+
+                if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            };
+
+            updateCountdown();
+            countdownIntervals[`modal-${eventId}`] = setInterval(updateCountdown, 1000);
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').classList.remove('active');
+            // Limpiar intervalos del modal
+            Object.keys(countdownIntervals).forEach(key => {
+                if (key.startsWith('modal-')) {
+                    clearInterval(countdownIntervals[key]);
+                    delete countdownIntervals[key];
+                }
+            });
+        }
+
+        document.getElementById('eventModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        init();
+    </script>
+</body>
+</html>
+
+
+              <script>
+                              {
+    id: 1,
+    title: 'Torneo de Liga Pokémon',
+    icon: '🏆',
+    image: 'https://images.unsplash.com/photo-...', // 👈 NUEVO
+    // ... resto de datos
+}
+
+{
+    id: 1,
+    title: 'Tu Evento',
+    icon: '🎯',
+    image: 'imagenes/eventos/mi-evento.png', // 👈 Ruta local
+    // o
+    image: 'https://tu-servidor.com/imagen.jpg', // 👈 URL externa
+}
+
+
+              </script>
+                        </body>
+                        </html>
+                    
