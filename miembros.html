@@ -257,6 +257,7 @@
             position: relative;
             overflow: hidden;
             transition: all 0.4s;
+            cursor: pointer;
         }
 
         .leader-card:hover {
@@ -322,6 +323,17 @@
             font-size: 0.95rem;
         }
 
+        .leader-team-badge {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid var(--primary);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+
         /* Co-Líderes */
         .coleaders-grid {
             display: grid;
@@ -338,6 +350,7 @@
             padding: 2rem 1.5rem;
             text-align: center;
             transition: all 0.4s;
+            cursor: pointer;
         }
 
         .coleader-card:hover {
@@ -380,6 +393,17 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
+        }
+
+        .coleader-team-badge {
+            margin-top: 1rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(6, 182, 212, 0.2);
+            border: 1px solid var(--water-light);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--water-light);
+            display: inline-block;
         }
 
         /* Gimnasio */
@@ -511,6 +535,15 @@
             box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
         }
 
+        .member-card.clickable {
+            cursor: pointer;
+        }
+
+        .member-card.clickable:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
         /* ============ MIEMBROS CON EQUIPO BLISSYS ============ */
         .member-card.blissys-team {
             border: 2px solid var(--blissys-gold);
@@ -537,7 +570,6 @@
             overflow: hidden;
         }
 
-        /* Contorno dorado para miembros con equipo Blissys */
         .member-card.blissys-team .member-avatar {
             box-shadow: 0 0 0 3px var(--blissys-gold), 0 0 15px rgba(251, 191, 36, 0.5);
             animation: blissysGlow 2s ease-in-out infinite;
@@ -552,7 +584,6 @@
             }
         }
 
-        /* Badge de Blissys */
         .blissys-badge {
             position: absolute;
             top: -5px;
@@ -605,7 +636,6 @@
             50% { opacity: 0.6; transform: scale(1.2); }
         }
 
-        /* Tooltip para Blissys */
         .blissys-tooltip {
             position: absolute;
             bottom: 100%;
@@ -647,7 +677,6 @@
             margin-bottom: 0.3rem;
         }
 
-        /* ============ AVATAR IMAGEN ============ */
         .avatar-img {
             width: 100%;
             height: 100%;
@@ -1034,7 +1063,6 @@
             <nav>
                 <a href="wiki.html">Inicio</a>
                 <a href="miembros.html" class="active">Miembros</a>
-
                 <a href="lideres.html">Líderes de Gimnasio</a>
                 <a href="eventos.html">Eventos</a>
                 <a href="https://discord.gg/7nhbYcQDc" target="_blank" class="nav-discord">💬 Discord</a>
@@ -1046,7 +1074,7 @@
         <div class="hero-content">
             <span class="hero-badge">👥 Nuestro Equipo</span>
             <h1>Miembros de WikiNutrias</h1>
-            <p>Conoce a las personas que hacen posible esta increíble comunidad. Haz clic en los líderes de gimnasio para ver su equipo Pokémon.</p>
+            <p>Conoce a las personas que hacen posible esta increíble comunidad. Haz clic en cualquier miembro para ver su equipo Pokémon.</p>
         </div>
     </section>
 
@@ -1099,7 +1127,7 @@
 
     <footer>
         <p>&copy; 2026 WikiNutrias - Todos los derechos reservados</p>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Datos Pokémon proporcionados por <a href="https://www.diosesmonwiki.stream/" style="color: var(--primary);">Hikaru</a></p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Datos Pokémon proporcionados por <a href="https://www.diosesmonwiki.stream/" style="color: var(--primary);">Hiroski</a></p>
     </footer>
 
     <script>
@@ -1108,21 +1136,23 @@
                 name: 'Gary', 
                 emoji: '👑',
                 avatar: 'imagenes/cabeza/GaryTheMachapa.png',
-                description: 'Fundador'
+                description: 'Fundador',
+                team: [6, 149, 248, 445, 376, 384]
             },
             { 
                 name: 'Romina', 
                 emoji: '👑',
                 avatar: 'imagenes/cabeza/RomiHead.png',
-                description: 'Fundador'
+                description: 'Fundador',
+                team: [643]
             }
         ];
 
         const coLeaders = [
-            { name: 'Adrian / Rian', emoji: '⭐', avatar: 'imagenes/cabeza/AdrianHead.png' },
-            { name: 'Kenneth', emoji: '⭐', avatar: 'imagenes/cabeza/KennethHead.png'},
-            { name: 'Lau', emoji: '⭐', avatar: 'imagenes/cabeza/LauHead.png' },
-            { name: 'Buganvilia / Bunguri', emoji: '⭐', avatar: 'imagenes/cabeza/BuganviliaHead.png'}
+            { name: 'Adrian / Rian', emoji: '⭐', avatar: 'imagenes/cabeza/AdrianHead.png', team: [25, 150, 384] },
+            { name: 'Kenneth', emoji: '⭐', avatar: 'imagenes/cabeza/KennethHead.png', team: ['Delphox-mega', 196, 571, 'Garchomp-mega', 376, 286] },
+            { name: 'Lau', emoji: '⭐', avatar: 'imagenes/cabeza/LauHead.png', team: [130, 131, 134, 230] },
+            { name: 'Buganvilia / Bunguri', emoji: '⭐', avatar: 'imagenes/cabeza/BuganviliaHead.png', team: ['Giratina-Origin', 646, 730, 555, 357, 'altaria-mega'] }
         ];
 
         const gymLeaders = [
@@ -1131,7 +1161,7 @@
                 color: '#F08030', colorLight: '#FF6B35', emoji: '🔥',
                 avatar: 'imagenes/cabeza/ToxinaHead.png',
                 description: 'Maestro del fuego y las llamas ardientes. Su pasión es tan intensa como el fuego que controla. Ha entrenado durante años para dominar los Pokémon de tipo fuego.',
-                team: ['charizard-mega-X', 'blaziken-mega', 136, 637, 392, 479]
+                team: ['charizard-mega-x', 'blaziken-mega', 136, 637, 392, 479]
             },
             { 
                 id: 2, name: 'Lau', type: 'Agua', 
@@ -1194,7 +1224,7 @@
                 color: '#F85888', colorLight: '#F48FB1', emoji: '🔮',
                 avatar: 'imagenes/cabeza/KennethHead.png',
                 description: 'Mente brillante con poderes extraordinarios. Puede leer los pensamientos y manipular la realidad.',
-                team: ['Delphox-mega', 376, 282, 196]
+                team: ['delphox-mega', 376, 282, 196]
             },
             { 
                 id: 11, name: 'LiderPorDefinir', type: 'Bicho', 
@@ -1254,57 +1284,56 @@
             }
         ];
 
-        // Miembros con campo blissysTeam para indicar quién tiene equipo Blissys
         const members = [
-            { name: 'Joxkko', online: true, avatar: 'imagenes/cabeza/JoxHead.png', blissysTeam: true },
-            { name: 'MashineOs', online: false, avatar: 'imagenes/cabeza/MashiHead.png', blissysTeam: false },
-            { name: 'KingToxina', online: true, avatar: 'imagenes/cabeza/ToxinaHead.png', blissysTeam: false },
-            { name: 'SOYDMEZA', online: true, avatar: 'imagenes/cabeza/MezaHead.png', blissysTeam: false },
-            { name: 'Frostgc17', online: true, avatar: 'imagenes/cabeza/FrostHead.png', blissysTeam: false },
-            { name: 'oAlicee', online: true, avatar: 'imagenes/cabeza/AliceHead.png', blissysTeam: false },
-            { name: 'Marnegrillo', online: false, avatar: 'imagenes/cabeza/MarnegrilloHead.png', blissysTeam: false },
-            { name: 'Srarthuro', online: true, avatar: 'imagenes/cabeza/SrarthuroHead.png', blissysTeam: false },
-            { name: 'Dethsumi', online: true, avatar: 'imagenes/cabeza/DethsumiHead.png', blissysTeam: false },
-            { name: 'Marval_93', online: true, avatar: 'imagenes/cabeza/Marval_93Head.png', blissysTeam: false },
-            { name: 'aasdepanama ', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'BETO16_', online: true, avatar: 'imagenes/cabeza/BETO16_Head.png', blissysTeam: false },
-            { name: 'Jmiguel02', online: true, avatar: 'imagenes/cabeza/Jmiguel02.png', blissysTeam: false },
-            { name: 'Fredyssj', online: true, avatar: 'imagenes/cabeza/Fredyssj.png', blissysTeam: true },
-            { name: 'Jul1anXs', online: true, avatar: 'imagenes/cabeza/Jul1anXs.png', blissysTeam: true },
-            { name: 'JhonChuco', online: true, avatar: 'imagenes/cabeza/JhonChuco.png', blissysTeam: false },
-            { name: 'Wawwi', online: true, avatar: 'imagenes/cabeza/Wawwi.png', blissysTeam: false },
-            { name: 'RuntyImpostor', online: true, avatar: 'imagenes/cabeza/RuntyImpostor.png', blissysTeam: false },
-            { name: '69_Venancio_69 / Piter', online: true, avatar: 'imagenes/cabeza/Piter.png', blissysTeam: false },
-            { name: 'PanCALVO', online: true, avatar: 'imagenes/cabeza/PanCALVO.png', blissysTeam: false },
-            { name: 'RockyGamer1986', online: true, avatar: 'imagenes/cabeza/RockyGamer1986.png', blissysTeam: false },
-            { name: 'dukesryu / Carlos', online: true, avatar: 'imagenes/cabeza/dukesryu.png', blissysTeam: false },
-            { name: 'Jesulini023', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Fernan2708', online: true, avatar: 'imagenes/cabeza/Fernan2708.png', blissysTeam: false },
-            { name: 'VortexK91', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Carla_082346', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Raul_3', online: true, avatar: 'imagenes/cabeza/Raul_3.png', blissysTeam: false },
-            { name: 'YisusSantos', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Monarca316', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Jincosker', online: true, avatar: 'imagenes/cabeza/Jincosker.png', blissysTeam: false },
-            { name: 'Pandicris309', online: true, avatar: 'imagenes/cabeza/Pandicris309.png', blissysTeam: false },
-            { name: 'NaokiKimCDK', online: true, avatar: 'imagenes/cabeza/NaokiKimCDK.png', blissysTeam: false },
-            { name: 'Siegziel', online: true, avatar: 'imagenes/cabeza/Siegziel.png', blissysTeam: false },
-            { name: 'Mar_rossi', online: true, avatar: 'imagenes/cabeza/Mar_rossi.png', blissysTeam: false },
-            { name: 'costmanuel', online: true, avatar: 'imagenes/cabeza/costmanuel.png', blissysTeam: false },
-            { name: 'Heriiberth', online: true, avatar: 'imagenes/cabeza/Heriiberth.png', blissysTeam: false },
-            { name: 'benji_crafter123', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'mar0421lik', online: true, avatar: 'imagenes/cabeza/mar0421lik.png', blissysTeam: false },
-            { name: 'leocriller12', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'Dan700Proximax', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: '123hades_yt', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'BboyMorning', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
-            { name: 'ColdoCoffee', online: true, avatar: 'imagenes/cabeza/ColdoCoffee.png', blissysTeam: false },
-            { name: 'Lobocarmesi', online: true, avatar: 'imagenes/cabeza/Lobocarmesi.png', blissysTeam: false },
-            { name: 'Sebas3301_', online: true, avatar: 'imagenes/cabeza/Sebas3301_.png', blissysTeam: false },
-            { name: 'Emaxmen740', online: true, avatar: 'imagenes/cabeza/Emaxmen740.png', blissysTeam: false },
-            { name: 'TheJowy', online: true, avatar: 'imagenes/cabeza/TheJowy.png', blissysTeam: false },
-            { name: 'SrGnomo20', online: true, avatar: 'imagenes/cabeza/SrGnomo20.png', blissysTeam: false },
-            { name: 'santitcp1', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false },
+            { name: 'Joxkko', online: true, avatar: 'imagenes/cabeza/JoxHead.png', blissysTeam: true, team: [6, 150, 384, 445] },
+            { name: 'MashineOs', online: false, avatar: 'imagenes/cabeza/MashiHead.png', blissysTeam: false, team: [25, 130, 149] },
+            { name: 'KingToxina', online: true, avatar: 'imagenes/cabeza/ToxinaHead.png', blissysTeam: false, team: [6, 136, 392] },
+            { name: 'SOYDMEZA', online: true, avatar: 'imagenes/cabeza/MezaHead.png', blissysTeam: false, team: [149, 248, 376] },
+            { name: 'Frostgc17', online: true, avatar: 'imagenes/cabeza/FrostHead.png', blissysTeam: false, team: [144, 378, 473] },
+            { name: 'oAlicee', online: true, avatar: 'imagenes/cabeza/AliceHead.png', blissysTeam: false, team: [3, 154, 254] },
+            { name: 'Marnegrillo', online: false, avatar: 'imagenes/cabeza/MarnegrilloHead.png', blissysTeam: false, team: [130, 131, 134] },
+            { name: 'Srarthuro', online: true, avatar: 'imagenes/cabeza/SrarthuroHead.png', blissysTeam: false, team: [68, 106, 107] },
+            { name: 'Dethsumi', online: true, avatar: 'imagenes/cabeza/DethsumiHead.png', blissysTeam: false, team: [94, 200, 302] },
+            { name: 'Marval_93', online: true, avatar: 'imagenes/cabeza/Marval_93Head.png', blissysTeam: false, team: [208, 227, 306] },
+            { name: 'aasdepanama', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [20, 143, 233] },
+            { name: 'BETO16_', online: true, avatar: 'imagenes/cabeza/BETO16_Head.png', blissysTeam: false, team: [36, 40, 176] },
+            { name: 'Jmiguel02', online: true, avatar: 'imagenes/cabeza/Jmiguel02.png', blissysTeam: false, team: [15, 123, 212] },
+            { name: 'Fredyssj', online: true, avatar: 'imagenes/cabeza/Fredyssj.png', blissysTeam: true, team: [149, 373, 445, 784] },
+            { name: 'Jul1anXs', online: true, avatar: 'imagenes/cabeza/Jul1anXs.png', blissysTeam: true, team: [18, 142, 169, 398] },
+            { name: 'JhonChuco', online: true, avatar: 'imagenes/cabeza/JhonChuco.png', blissysTeam: false, team: [76, 95, 142] },
+            { name: 'Wawwi', online: true, avatar: 'imagenes/cabeza/Wawwi.png', blissysTeam: false, team: [229, 275, 359] },
+            { name: 'RuntyImpostor', online: true, avatar: 'imagenes/cabeza/RuntyImpostor.png', blissysTeam: false, team: [37, 59, 78] },
+            { name: '69_Venancio_69 / Piter', online: true, avatar: 'imagenes/cabeza/Piter.png', blissysTeam: false, team: [54, 55, 62] },
+            { name: 'PanCALVO', online: true, avatar: 'imagenes/cabeza/PanCALVO.png', blissysTeam: false, team: [100, 101, 125] },
+            { name: 'RockyGamer1986', online: true, avatar: 'imagenes/cabeza/RockyGamer1986.png', blissysTeam: false, team: [63, 64, 65] },
+            { name: 'dukesryu / Carlos', online: true, avatar: 'imagenes/cabeza/dukesryu.png', blissysTeam: false, team: [92, 93, 94] },
+            { name: 'Jesulini023', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [41, 42, 169] },
+            { name: 'Fernan2708', online: true, avatar: 'imagenes/cabeza/Fernan2708.png', blissysTeam: false, team: [27, 28, 51] },
+            { name: 'VortexK91', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [81, 82, 101] },
+            { name: 'Carla_082346', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [120, 121, 230] },
+            { name: 'Raul_3', online: true, avatar: 'imagenes/cabeza/Raul_3.png', blissysTeam: false, team: [74, 75, 76] },
+            { name: 'YisusSantos', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [66, 67, 68] },
+            { name: 'Monarca316', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [104, 105, 112] },
+            { name: 'Jincosker', online: true, avatar: 'imagenes/cabeza/Jincosker.png', blissysTeam: false, team: [58, 59, 77] },
+            { name: 'Pandicris309', online: true, avatar: 'imagenes/cabeza/Pandicris309.png', blissysTeam: false, team: [35, 36, 39] },
+            { name: 'NaokiKimCDK', online: true, avatar: 'imagenes/cabeza/NaokiKimCDK.png', blissysTeam: false, team: [129, 130, 131] },
+            { name: 'Siegziel', online: true, avatar: 'imagenes/cabeza/Siegziel.png', blissysTeam: false, team: [147, 148, 149] },
+            { name: 'Mar_rossi', online: true, avatar: 'imagenes/cabeza/Mar_rossi.png', blissysTeam: false, team: [260] },
+            { name: 'costmanuel', online: true, avatar: 'imagenes/cabeza/costmanuel.png', blissysTeam: false, team: [371, 372, 373] },
+            { name: 'Heriiberth', online: true, avatar: 'imagenes/cabeza/Heriiberth.png', blissysTeam: false, team: [443, 444, 445] },
+            { name: 'benji_crafter123', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [1, 2, 3] },
+            { name: 'mar0421lik', online: true, avatar: 'imagenes/cabeza/mar0421lik.png', blissysTeam: false, team: [4, 5, 6] },
+            { name: 'leocriller12', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [7, 8, 9] },
+            { name: 'Dan700Proximax', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [10, 11, 12] },
+            { name: '123hades_yt', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [13, 14, 15] },
+            { name: 'BboyMorning', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [16, 17, 18] },
+            { name: 'ColdoCoffee', online: true, avatar: 'imagenes/cabeza/ColdoCoffee.png', blissysTeam: false, team: [19, 20, 21] },
+            { name: 'Lobocarmesi', online: true, avatar: 'imagenes/cabeza/Lobocarmesi.png', blissysTeam: false, team: [22, 23, 24] },
+            { name: 'Sebas3301_', online: true, avatar: 'imagenes/cabeza/Sebas3301_.png', blissysTeam: false, team: [29, 30, 31] },
+            { name: 'Emaxmen740', online: true, avatar: 'imagenes/cabeza/Emaxmen740.png', blissysTeam: false, team: [32, 33, 34] },
+            { name: 'TheJowy', online: true, avatar: 'imagenes/cabeza/TheJowy.png', blissysTeam: false, team: [43, 44, 45] },
+            { name: 'SrGnomo20', online: true, avatar: 'imagenes/cabeza/SrGnomo20.png', blissysTeam: false, team: [46, 47, 48] },
+            { name: 'santitcp1', online: true, avatar: 'imagenes/cabeza/noPremiumHead.png', blissysTeam: false, team: [49, 50, 51] },
         ];
 
         const API_BASE = 'https://pokeapi.co/api/v2';
@@ -1406,6 +1435,71 @@
 
             modal.classList.add('active');
             const team = await getPokemonTeam(leader.team);
+            renderPokemonTeam(team);
+        }
+
+        async function showMemberDetails(personName) {
+            // Buscar en líderes
+            let person = leaders.find(l => l.name === personName);
+            let personType = 'Líder Supremo';
+            let personColor = '#ef4444';
+            let personColorLight = '#ec4899';
+
+            // Buscar en co-líderes
+            if (!person) {
+                person = coLeaders.find(c => c.name === personName);
+                if (person) {
+                    personType = 'Co-Líder';
+                    personColor = 'var(--primary)';
+                    personColorLight = 'var(--water-light)';
+                }
+            }
+
+            // Buscar en miembros
+            if (!person) {
+                person = members.find(m => m.name === personName);
+                if (person) {
+                    personType = person.blissysTeam ? '✨ Equipo Blissys' : 'Miembro';
+                    personColor = person.blissysTeam ? 'var(--blissys-gold)' : 'var(--primary)';
+                    personColorLight = person.blissysTeam ? 'var(--blissys-glow)' : 'var(--water-light)';
+                }
+            }
+
+            if (!person || !person.team) return;
+
+            const modal = document.getElementById('gymModal');
+            const content = document.getElementById('gymModalContent');
+
+            content.innerHTML = `
+                <div class="modal-header" style="--gym-color: ${personColor}; --gym-color-light: ${personColorLight};">
+                    <button class="close-modal" onclick="closeGymModal()">×</button>
+                    <div class="modal-avatar">
+                        <img src="${person.avatar}" alt="${person.name}">
+                    </div>
+                    <h2 class="modal-name">${person.name}</h2>
+                    <span class="modal-type">${personType}</span>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h3 class="modal-section-title">🎮 Equipo Pokémon</h3>
+                        <div class="team-note">
+                            <span class="team-note-icon">⚔️</span>
+                            <div class="team-note-text">
+                                Este es el equipo de <strong>${person.name}</strong>. ${person.blissysTeam ? 'Puede ayudar a subir de nivel a tus Pokémon.' : 'Haz clic en un Pokémon para ver sus detalles.'}
+                            </div>
+                        </div>
+                        <div class="pokemon-team" id="pokemonTeam">
+                            <div class="empty-team">
+                                <div class="loading-spinner"></div>
+                                <p>Cargando equipo desde PokéAPI...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            const team = await getPokemonTeam(person.team);
             renderPokemonTeam(team);
         }
 
@@ -1544,7 +1638,7 @@
         function renderLeaders() {
             const grid = document.getElementById('leadersGrid');
             grid.innerHTML = leaders.map(leader => `
-                <div class="leader-card">
+                <div class="leader-card" onclick="showMemberDetails('${leader.name}')">
                     <div class="leader-avatar">
                         <span class="leader-crown">${leader.emoji}</span>
                         <img src="${leader.avatar}" alt="${leader.name}" class="avatar-img">
@@ -1552,6 +1646,7 @@
                     <h3 class="leader-name">${leader.name}</h3>
                     <span class="leader-role">Líder Supremo</span>
                     <p class="leader-description">${leader.description}</p>
+                    ${leader.team ? '<div class="leader-team-badge">🎮 Ver equipo Pokémon</div>' : ''}
                 </div>
             `).join('');
         }
@@ -1559,13 +1654,14 @@
         function renderCoLeaders() {
             const grid = document.getElementById('coleadersGrid');
             grid.innerHTML = coLeaders.map(co => `
-                <div class="coleader-card">
+                <div class="coleader-card" onclick="showMemberDetails('${co.name}')">
                     <div class="coleader-avatar">
                         <span class="coleader-star">${co.emoji}</span>
                         <img src="${co.avatar}" alt="${co.name}" class="avatar-img">
                     </div>
                     <h3 class="coleader-name">${co.name}</h3>
                     <span class="coleader-role">Co-Líder</span>
+                    ${co.team ? '<div class="coleader-team-badge">🎮 Ver equipo Pokémon</div>' : ''}
                 </div>
             `).join('');
         }
@@ -1592,8 +1688,10 @@
             const grid = document.getElementById('membersGrid');
             grid.innerHTML = members.map(member => {
                 const hasBlissys = member.blissysTeam === true;
+                const hasTeam = member.team && member.team.length > 0;
                 return `
-                    <div class="member-card ${hasBlissys ? 'blissys-team' : ''}">
+                    <div class="member-card ${hasBlissys ? 'blissys-team' : ''} ${hasTeam ? 'clickable' : ''}" 
+                         ${hasTeam ? `onclick="showMemberDetails('${member.name}')"` : ''}>
                         ${hasBlissys ? `
                             <div class="blissys-tooltip">
                                 <strong>🌟 Equipo Blissys</strong>
